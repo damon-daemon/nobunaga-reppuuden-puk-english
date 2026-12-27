@@ -18,22 +18,6 @@ PATCHES = [
     # is passed to the plate's text object only when strlen < 9 (4 kanji); longer labels are dropped
     # (s0 = 0) and the 64x16 plate shows stale VRAM (noise). English labels are longer: always pass it.
     ('PROG', 0x80081798, ('addu', 's0', 'zero', 'zero'), ('nop',)),
-    # Name entry (CMD2 0x801b3dc0 get_font): the "Kanji" page lists the font's level-1 kanji
-    # (0x889F-0x9872) grouped by the reading of the kana under the cursor (filter 0x801b287c:
-    # ctx, kana group, code -> 0/1; group-end table 0x801bff04). The English font has no level-1
-    # kanji (kanji.py: BIOS ROM), so every list was empty; the filter now also passes the
-    # full-width Latin set (codes < 0x829B) for every group -> the Kanji button is an "ABC" page.
-    # The upper bound (code < 0x9873) is dropped: higher codes fall out of the group loop with 0.
-    ('CMD2', 0x801b287c, 0x3401889f, ('ori', 'at', 'zero', 0x829b)),
-    ('CMD2', 0x801b2884, 0x14200005, ('bnez', 'at', 0x801b28f8)),      # Latin: return 1
-    ('CMD2', 0x801b2888, 0x00000000, ('addiu', 'v0', 'zero', 1)),
-    ('CMD2', 0x801b288c, 0x34019873, ('ori', 'at', 'zero', 0x889f)),
-    ('CMD2', 0x801b2894, 0x14200003, ('bnez', 'at', 0x801b28f8)),      # below level 1: return 0
-    ('CMD2', 0x801b2898, 0x00001821, ('addu', 'v0', 'zero', 'zero')),
-    ('CMD2', 0x801b289c, 0x10000016, ('addu', 'v1', 'zero', 'zero')),
-    ('CMD2', 0x801b28a0, 0x00001021, ('b', 0x801b28e8)),               # group loop
-    ('CMD2', 0x801b28a4, 0x10000010, ('addu', 'a0', 'zero', 'zero')),
-    ('CMD2', 0x801b28a8, 0x00002021, ('nop',)),
     # Goal description castle lists (scenario goal picker STUP, system menu Goal MONRT): castle names
     # are appended as "%-12s" (3 per line, 96-px columns at 8 px a byte; namedict turns the padding
     # into column tabs). English "Utsunomiya Castle" is wider than a column, so the names ran into
