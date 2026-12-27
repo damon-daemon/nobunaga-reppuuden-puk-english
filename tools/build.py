@@ -9,7 +9,7 @@ usage: .venv/bin/python tools/build.py [clean_track1.bin] [out_track1.bin]
 import os, shutil, subprocess, sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-import cells, gfx, iso, kanji, msgfile, namedict, names, progstr, setup, tl, uipatch, vwf
+import cells, gfx, iso, kanji, msgfile, namedict, nameentry, names, progstr, setup, tl, uipatch, vwf
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'build', 'nobunaga_reppuuden_puk_en_track1.bin')
@@ -35,6 +35,7 @@ def build_files(disc, recs):
     clean = progstr.disc_files(disc, recs)
     ovl = {t: bytearray(b) for t, b in clean.items() if t != 'PROG'}
     print('ui patches: %d instructions' % uipatch.apply(dict(ovl, PROG=exe)))
+    print('name entry: %d bytes of CMD2 code' % nameentry.apply(ovl['CMD2']))
     try:
         print('command bar: %d words' % gfx.cmdbar_layout(ovl))
     except ValueError as e:

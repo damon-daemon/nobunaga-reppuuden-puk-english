@@ -111,6 +111,7 @@ patch, the `.cue` and a plain-text README.txt. No disc data is ever packaged.
 | `tools/progstr.py`, `cells.py` | Program strings, table columns |
 | `tools/kanji.py`, `vwf.py`, `pixfont.py` | Frees the kanji font's RAM; proportional font (original drawings) and word wrap |
 | `tools/names.py`, `namedict.py` | English names in the game |
+| `tools/nameentry.py` | Latin letters on the name entry screen |
 | `tools/overflow.py`, `fmtlimit.py` | Buffer limits: the build fails when text could overflow a fixed-size buffer in the game |
 | `tools/asm.py` | Small MIPS assembler for the program patches |
 | `tools/package.py` | Makes the release zip (patch + .cue + README.txt with checksums) |
@@ -123,8 +124,8 @@ patch, the `.cue` and a plain-text README.txt. No disc data is ever packaged.
 - Many labels and names are abbreviated to fit the original fixed-width boxes (for example
   "Diplo.", "Prest.", "Strat.", short castle and heirloom names); a few long castle names are
   still cut off in narrow fields such as the province panel's "Main" castle.
-- Name entry (new officers, princesses) offers the Latin alphabet in full-width cells instead
-  of kana and kanji.
+- Name entry offers the Latin alphabet and kana instead of kanji. Family and given names hold
+  up to 8 letters each (4 kana), new treasures up to 12: the size of the game's own name fields.
 - Goal descriptions and ending texts give the month as a number ("Month 3, 1560"); the
   message system has no month-name token there.
 - Tested in DuckStation only. Saves made with the Japanese game load in the English one.
